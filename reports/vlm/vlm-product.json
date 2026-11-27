@@ -1,0 +1,29 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "Sora fits the HANASO design system well in spirit — the Aizen hair, olive bag and red hairpin read clearly against the indigo dialogue card, and her real line はじめまして、ソラです with Persian support text is legible at good scale in both mockups. However, there are several blocking layout problems. **Desktop:** the speaker label overlaps and collides with stray Persian text (\"سورا\" over \"ompanion-2\"), the Persian subtitle \"از آشنایی خوشبختم.\" is clipped at the right card edge, the caption \"پخش صدا\" overlaps the TTS credit text and the play button sits awkwardly over the character's bag, and a beige/white box (the character's un-cropped background layer) is visible behind her lower half, breaking the flat indigo scene. **Mobile:** the character floats detached from the bubble (tail points up-left but doesn't connect to her), and the same label/subtitle clipping at the right edge persists. **Live preview:** the rig itself looks healthy — clean line art, correct palette (#5a6b3a olive, aizen hair), good idle posture, expression buttons wired — but the screenshot shows \"happy\" + \"speaking\" with a closed smiling mouth, so the speaking mouth-open viseme is not rendering; verify the bake includes the open-mouth frame and that \"speaking\" overrides \"happy.\" Also the white stage background of the preview doesn't match the indigo scene background, so confirm transparency when composited.\n\n**Verdict: FIX** — essentials: (1) remove the visible character backdrop box / fix clipping on desktop; (2) fix speaker-label and subtitle overflow (RTL clipping) on both breakpoints; (3) connect the mobile bubble tail to Sora; (4) make \"speaking\" state show an open mouth (or verify viseme switching); (5) separate the play button from overlapping caption/credit text.",
+        "reasoning_content": "Answer with issues: overlapping text (speaker name \"سورا\" overlapping Persian label), Persian subtitle text overflowing off canvas right edge, bubble tail detached from Sora in mobile, character too small/low contrast, paper background visible as white box behind character (desktop shows beige/white rectangle behind her lower half), subtitle text \"پخش صدا\" overlapping play button label. Live preview: happy state but mouth closed — not speaking mouth open.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795780946,
+  "id": "2026112720021277c34a802ac641d3",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026112720021277c34a802ac641d3",
+  "usage": {
+    "completion_tokens": 500,
+    "completion_tokens_details": {
+      "reasoning_tokens": 91
+    },
+    "prompt_tokens": 8765,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 9265
+  }
+}

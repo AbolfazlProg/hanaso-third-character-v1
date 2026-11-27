@@ -1,0 +1,313 @@
+{
+  "name": "HANASO Third Character — «سورا» (Sora)",
+  "version": "1.0.0",
+  "branch": "main",
+  "date": "2026-11-27",
+  "mission": "TASK-CHAR-03 — Design the Third HANASO Character (half-body only, style reference: the second character Yamada)",
+  "direction": "Cheerful Chinese Student — Concept A of 3 (VLM-selected, cast-grounded round)",
+  "production_method": "100% Code-Based Illustration — SVG Kit (Node ESM) → baked outputs; zero image-generation",
+  "identity": {
+    "registry_id": "chr-sora",
+    "nameJa": "ソラ",
+    "nameFa": "سورا",
+    "role": "companion-2",
+    "colorToken": "speaker-3 (#5a6b3a زیتونی · روشن #b7cc93)",
+    "voiceId": "vv-female-05-young (VOICEVOX 東北きりたん، F0≈250Hz — بازگردانی P2 #201)",
+    "apparent_age": "~19-20",
+    "archetype": "دانشجوی بین‌المللی چینی در توکیو — هم‌سن مخاطب، آینهٔ یادگیرنده؛ شاد، کنجکاو، شجاع در امتحان جملات جدید",
+    "visual_signature": "باب مشکی-بادمجانی با چتری صاف + سنجاق‌کاغذیِ درنای سرخ + سالوپت زیتونی + عنبیهٔ خزه‌ای"
+  },
+  "master_source": "character/source/sora-head.mjs + sora-body.mjs (single source of truth)",
+  "rebuild": "cd character/source && node build.mjs && node gen-expgrid.mjs && node gen-avatar.mjs && node gen-sheet.mjs && node gen-group.mjs && node gen-product.mjs && node build-preview.mjs",
+  "frame_bust": "150 55 300 345 — identical to HANA & YAMADA (crop-compatible)",
+  "expressions": [
+    "neutral",
+    "happy",
+    "excited",
+    "curious",
+    "surprised",
+    "confused",
+    "thinking",
+    "sad",
+    "disappointed",
+    "embarrassed",
+    "angry",
+    "listening",
+    "speaking"
+  ],
+  "adr018_tag_mapping": {
+    "neutral": "neutral",
+    "happy": "happy",
+    "surprised": "surprised",
+    "apologetic": "disappointed",
+    "thinking": "thinking",
+    "sad": "sad",
+    "confident": "happy"
+  },
+  "animation": {
+    "controller": "animation/sora-animation.js (adapted from YAMADA v1.0 controller, itself from HANA v2.5)",
+    "api": [
+      "HANASOSora.mount(svg,{prefix})",
+      "setState(idle|speaking|listening|happy|excited|surprised|confused|thinking|sad|angry|curious)",
+      "speak(ms,onEnd)",
+      "setGaze(x,y)",
+      "clearGaze()",
+      "pause()",
+      "resume()",
+      "destroy()"
+    ],
+    "verified_live": "chromium headless: mount OK · 11 states OK · gaze/clearGaze OK · speak() cycles 4 visemes (smile-open, o-small, o-big, line-soft) · zero JS errors"
+  },
+  "style_reference": {
+    "primary": "Yamada (hanaso-second-character-v1, concept-A v1.0) — per owner instruction «کاراکتر دوم»",
+    "secondary": "Hana (hanaso-main-character-v1 v2.6) — female-scale eye construction + neck pattern (v2.4)",
+    "non_negotiables": "جوهر قهوه‌ای گرم (نه مشکی) · سه‌وزن خط 2.2/1.5-1.8/1.1-1.3 · چشم هم‌ساختار (سفیدی+گرادیان عنبیه+مردمک+دو هایلایت+مژهٔ تک‌خط+خط پلک پایین) · سایهٔ دو سطحی نرم + AO · کادر 150 55 300 345 · Rig هم‌نام"
+  },
+  "red_echo_thread": "پاپیون هانا #B94A42 · نوار یامادا #B8502F · درنای سورا #BE4A33 — اکوی سرخ مشترک گروه",
+  "assets": [
+    {
+      "path": "animation/sora-animation.js",
+      "bytes": 28864,
+      "md5_10": "528469b637"
+    },
+    {
+      "path": "character/expressions/hanaso-sora-exp-neutral.svg",
+      "bytes": 37768,
+      "md5_10": "85753c818b"
+    },
+    {
+      "path": "character/expressions/hanaso-sora-exp-happy.svg",
+      "bytes": 38252,
+      "md5_10": "1922786618"
+    },
+    {
+      "path": "character/expressions/hanaso-sora-exp-excited.svg",
+      "bytes": 38358,
+      "md5_10": "245fe0226b"
+    },
+    {
+      "path": "character/expressions/hanaso-sora-exp-curious.svg",
+      "bytes": 37994,
+      "md5_10": "da864fe05b"
+    },
+    {
+      "path": "character/expressions/hanaso-sora-exp-surprised.svg",
+      "bytes": 38452,
+      "md5_10": "22fe67a205"
+    },
+    {
+      "path": "character/expressions/hanaso-sora-exp-confused.svg",
+      "bytes": 38561,
+      "md5_10": "4ec70b37f4"
+    },
+    {
+      "path": "character/expressions/hanaso-sora-exp-thinking.svg",
+      "bytes": 39371,
+      "md5_10": "fca1929dab"
+    },
+    {
+      "path": "character/expressions/hanaso-sora-exp-sad.svg",
+      "bytes": 37724,
+      "md5_10": "ca969b94e6"
+    },
+    {
+      "path": "character/expressions/hanaso-sora-exp-disappointed.svg",
+      "bytes": 37720,
+      "md5_10": "b8bf7f1a1c"
+    },
+    {
+      "path": "character/expressions/hanaso-sora-exp-embarrassed.svg",
+      "bytes": 38584,
+      "md5_10": "35cf8ab10e"
+    },
+    {
+      "path": "character/expressions/hanaso-sora-exp-angry.svg",
+      "bytes": 37725,
+      "md5_10": "bf4344b60e"
+    },
+    {
+      "path": "character/expressions/hanaso-sora-exp-listening.svg",
+      "bytes": 38847,
+      "md5_10": "2ae9e80a56"
+    },
+    {
+      "path": "character/expressions/hanaso-sora-exp-speaking.svg",
+      "bytes": 38188,
+      "md5_10": "4b34dc9fca"
+    },
+    {
+      "path": "character/source/build.mjs",
+      "bytes": 5022,
+      "md5_10": "ecd96cc697"
+    },
+    {
+      "path": "character/source/core.mjs",
+      "bytes": 8638,
+      "md5_10": "c8c99e782b"
+    },
+    {
+      "path": "character/source/gen-avatar.mjs",
+      "bytes": 4931,
+      "md5_10": "cc226447a3"
+    },
+    {
+      "path": "character/source/gen-expgrid.mjs",
+      "bytes": 5289,
+      "md5_10": "6f0982dada"
+    },
+    {
+      "path": "character/source/gen-group.mjs",
+      "bytes": 6282,
+      "md5_10": "3888e60c0a"
+    },
+    {
+      "path": "character/source/gen-product.mjs",
+      "bytes": 6543,
+      "md5_10": "d7612978ff"
+    },
+    {
+      "path": "character/source/gen-sheet.mjs",
+      "bytes": 5378,
+      "md5_10": "ef5f53e0f9"
+    },
+    {
+      "path": "character/source/build-preview.mjs",
+      "bytes": 11378,
+      "md5_10": "d9f87fb202"
+    },
+    {
+      "path": "character/source/sora-body.mjs",
+      "bytes": 15396,
+      "md5_10": "d8c39d95e5"
+    },
+    {
+      "path": "character/source/sora-head.mjs",
+      "bytes": 18483,
+      "md5_10": "17f61a06b3"
+    },
+    {
+      "path": "character/svg/hanaso-sora-bust.svg",
+      "bytes": 41854,
+      "md5_10": "5681e9799e"
+    },
+    {
+      "path": "character/svg/hanaso-sora-face.svg",
+      "bytes": 37820,
+      "md5_10": "29ae521cb2"
+    },
+    {
+      "path": "character/svg/hanaso-sora-avatar.svg",
+      "bytes": 18211,
+      "md5_10": "6814064ab9"
+    },
+    {
+      "path": "character/svg/hanaso-sora-character-sheet.svg",
+      "bytes": 135715,
+      "md5_10": "9afba7b1cb"
+    },
+    {
+      "path": "character/svg/hanaso-sora-exp-grid.svg",
+      "bytes": 500826,
+      "md5_10": "23d6e2b789"
+    },
+    {
+      "path": "character/svg/group-duo-paper.svg",
+      "bytes": 91111,
+      "md5_10": "357f816a22"
+    },
+    {
+      "path": "character/svg/group-duo-indigo.svg",
+      "bytes": 91013,
+      "md5_10": "0c20c52fa7"
+    },
+    {
+      "path": "character/svg/group-trio-paper.svg",
+      "bytes": 158004,
+      "md5_10": "f4ac65e6ff"
+    },
+    {
+      "path": "character/svg/group-trio-indigo.svg",
+      "bytes": 157558,
+      "md5_10": "e12636d5bd"
+    },
+    {
+      "path": "character/svg/product-desktop.svg",
+      "bytes": 41912,
+      "md5_10": "0fec2e94ad"
+    },
+    {
+      "path": "character/svg/product-mobile.svg",
+      "bytes": 41456,
+      "md5_10": "3937344b5e"
+    },
+    {
+      "path": "concepts/source/core.mjs",
+      "bytes": 8638,
+      "md5_10": "c8c99e782b"
+    },
+    {
+      "path": "concepts/source/kit3.mjs",
+      "bytes": 10560,
+      "md5_10": "5e48c0de4a"
+    },
+    {
+      "path": "concepts/source/builder3.mjs",
+      "bytes": 25229,
+      "md5_10": "5737239cd7"
+    },
+    {
+      "path": "concepts/source/gen-concepts.mjs",
+      "bytes": 3330,
+      "md5_10": "8457276ba0"
+    },
+    {
+      "path": "concepts/svg/concept-a-bust.svg",
+      "bytes": 32356,
+      "md5_10": "fccb8e1af4"
+    },
+    {
+      "path": "concepts/svg/concept-a-face.svg",
+      "bytes": 32350,
+      "md5_10": "db2c38925f"
+    },
+    {
+      "path": "concepts/svg/concept-b-bust.svg",
+      "bytes": 35748,
+      "md5_10": "e8fe335173"
+    },
+    {
+      "path": "concepts/svg/concept-b-face.svg",
+      "bytes": 35742,
+      "md5_10": "edef1643cc"
+    },
+    {
+      "path": "concepts/svg/concept-c-bust.svg",
+      "bytes": 32531,
+      "md5_10": "53ee38dbf8"
+    },
+    {
+      "path": "concepts/svg/concept-c-face.svg",
+      "bytes": 32525,
+      "md5_10": "7d60c2f944"
+    },
+    {
+      "path": "concepts/svg/concepts-comparison.svg",
+      "bytes": 102106,
+      "md5_10": "af6c6a8990"
+    },
+    {
+      "path": "preview/index.html",
+      "bytes": 1422003,
+      "md5_10": "0dcd725299"
+    }
+  ],
+  "total_bytes": 3702346,
+  "verification": {
+    "vlm_rounds": 9,
+    "final_gate": "DELIVER (vlm/vlm-final-gate.json)",
+    "family_gate": "coherence 8.5/10 · distinctness 9/10 (vlm/vlm-family-gate2.json)",
+    "product_gate": "APPROVE desktop+mobile (vlm/vlm-product3.json)",
+    "live_controller": "ALL LIVE TESTS PASS (animation/test-animation.mjs)"
+  },
+  "scope_guard": "فقط نیم‌تنه — بدون تمام‌قد/۳-۴/نیم‌رخ/Turnaround؛ بدون تغییر فایل‌های هانا و یامادا؛ ادغام در ریجستری محصول (پرکردن manifest سورا در ریپوی hanaso) = تسک مهندسی جداگانه (سابقهٔ یامادا)"
+}

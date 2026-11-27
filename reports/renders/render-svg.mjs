@@ -8,7 +8,7 @@ const [, , input, output, widthArg] = process.argv;
 if (!input || !output) { console.error('usage: node render-svg.mjs <in.svg> <out.png> [width]'); process.exit(1); }
 const width = parseInt(widthArg || '900', 10);
 
-const svg = fs.readFileSync(input, 'utf8');
+const svg = fs.readFileSync(input, 'utf8').replace(/(<svg[^>]*?)\s+width="\d+"\s+height="\d+"/, '$1');
 const m = svg.match(/viewBox="([^"]+)"/);
 const vb = m[1].split(/\s+/).map(Number);
 const [x, y, w, h] = vb;
