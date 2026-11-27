@@ -49,35 +49,36 @@ export function headDefs(idp = '') {
 </radialGradient>`;
 }
 
-// ═══════════ چشم دخترانهٔ جوان — همان سیستم خانواده، مقیاس جوان ═══════════
-// گنبد پرتر (قلهٔ 0.80ry)، عنبیهٔ 0.80ry (درشت‌تر از مردانهٔ 0.74)، مژهٔ تک‌خط پوتر
+// ═══════════ چشم دخترانهٔ جوان — ساختار EXACT هانا (v2.2 level-lid)، مقیاس سورا ═══════════
+// R5-fix (دروازهٔ خانواده): گنبد تراز هانا (مرکز/قله هم‌ارتفاع) + مژهٔ وزن‌دار رو‌به‌بیرون
 // سازگاری کنترلر: #eye-<s> > #eye-<s>-white(کلیپ) + #eye-<s>-lid > #eye-<s>-lidrot
 export function eyeRig({ cx, cy, rx, ry, tilt = 0, look = [0, 0], open = 1, pupilScale = 1, idp = '', side = 'l', sq = 1, lidTilt = 0, squint = 0 }) {
   const id = `${idp}eye-${side}`;
   const eo = side === 'l' ? -1 : 1;
   const reveal = Math.max(0, Math.min(0.3, open - 1));
+  // — الگوی هانا: گوشهٔ داخلی تراز، مرکز/قله هم‌ارتفاع، مژه رو‌به‌بیرون سنگین‌تر —
   const E = [
-    [cx - eo * rx * 0.88, cy - ry * 0.34],
-    [cx - eo * rx * 0.40, cy - ry * 0.76],
-    [cx + eo * rx * 0.08, cy - ry * 0.84],
-    [cx + eo * rx * 0.50, cy - ry * 0.80],
-    [cx + eo * rx * 0.97, cy - ry * 0.38],
+    [cx - eo * rx * 0.86, cy - ry * 0.36, 0.30],
+    [cx - eo * rx * 0.36, cy - ry * 0.82, 0.55],
+    [cx + eo * rx * 0.10, cy - ry * 0.90, 0.66],
+    [cx + eo * rx * 0.46, cy - ry * 0.90, 0.78],
+    [cx + eo * rx * 0.97, cy - ry * 0.42, 0.92],
   ];
   const edgeY = E[2][1];
-  const lashTop = E.map(([x, y], i) => [x, y - [0.34, 0.72, 0.86, 0.80, 0.44][i]]);
-  const lashBot = E.map(([x, y], i) => [x, y + [0.24, 0.30, 0.32, 0.30, 0.22][i]]);
+  const lashTop = E.map(([x, y, h]) => [x, y - h * 0.78]);   // بدون فلیک (هانا v2.2)
+  const lashBot = E.map(([x, y, h]) => [x, y + h * 0.30]);
   const lash = smooth([...lashTop, ...lashBot.slice().reverse()]);
   const white = smooth([
-    [E[0][0] - eo * rx * 0.03, E[0][1] + 0.5],
-    [E[1][0], E[1][1] - 0.32],
-    [E[2][0], E[2][1] - 0.32],
-    [E[3][0], E[3][1] - 0.32],
-    [E[4][0] + eo * rx * 0.05, E[4][1] + 0.28],
-    [cx + eo * rx * 0.52, cy + ry * 0.86],
-    [cx, cy + ry * 1.00],
-    [cx - eo * rx * 0.55, cy + ry * 0.84],
+    [E[0][0] - eo * rx * 0.03, E[0][1] + 0.55],
+    [E[1][0], E[1][1] - 0.34],
+    [E[2][0], E[2][1] - 0.34],
+    [E[3][0], E[3][1] - 0.34],
+    [E[4][0] + eo * rx * 0.05, E[4][1] + 0.30],
+    [cx + eo * rx * 0.52, cy + ry * 0.84],
+    [cx, cy + ry * 0.98],
+    [cx - eo * rx * 0.55, cy + ry * 0.82],
   ]);
-  const closedY = cy + ry * 1.00;
+  const closedY = cy + ry * 0.98;
   const liftDy = ry * 0.40;
   const closedDy = closedY - edgeY;
   const ir = ry * sq * 0.80 * pupilScale; // عنبیهٔ درشت دخترانه

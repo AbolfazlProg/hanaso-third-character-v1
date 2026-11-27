@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "**Gate check — Sora:**\n\n1) **Stray strokes / ghosts:** Clean. The short vertical strokes flanking the salopette are consistent with Yamada's delivered arm-line style and read as sleeve/limb hints, not unfinished linework. Salopette spans full torso width, no leftover side strips, no orphan outlines. Hairline, pin, and pocket all closed and intentional.\n\n2) **Avatar nose:** ✅ Fixed. Image 3 shows a clean soft wedge nose — no double nose, no leftover highlight dot.\n\n3) **13-expression grid:** All healthy. Each face reads clearly as intended; accessories (question mark, thought bubbles, sweat drop, music note, surprise sparks) render cleanly; hair/pin consistent across all 13; no broken geometry or duplicated features. Two minor notes — neither blocking: \"thinking\" bubble is subtle at small sizes, and \"confused\" mouth wave is slightly faint, but both legible at delivery scale.\n\n4) **FINAL VERDICT: DELIVER ✅**",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795780701,
+  "id": "202611271958157f5853eb96674251",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202611271958157f5853eb96674251",
+  "usage": {
+    "completion_tokens": 215,
+    "completion_tokens_details": {
+      "reasoning_tokens": 214
+    },
+    "prompt_tokens": 12944,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 13159
+  }
+}
